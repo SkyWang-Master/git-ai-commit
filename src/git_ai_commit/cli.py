@@ -214,6 +214,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
     except (RuntimeError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
+        print(
+            "Hint: Using a subscription tool (e.g. Antigravity, Codex, Cursor) without a "
+            "standalone API key, or seeing a 401 error? Re-run with `--offline`.",
+            file=sys.stderr,
+        )
         return 1
 
     print(result)

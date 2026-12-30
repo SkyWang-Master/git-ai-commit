@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "git-ai-commit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Zero-dependency AI CLI that turns git diff into Conventional Commit messages and PR summaries."
 readme = "README.md"
 license = { text = "MIT" }

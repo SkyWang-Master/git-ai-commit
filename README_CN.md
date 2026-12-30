@@ -32,26 +32,32 @@ cd git-ai-commit
 pip install -e .
 ```
 
-### 2. 配置大模型 API（可选）
+### 2. 选择使用模式（API 模式 或 订阅套餐/离线模式）
 
-```powershell
-# PowerShell 示例（支持 DeepSeek / OpenAI / 本地 Ollama 等）
-$env:OPENAI_API_KEY="你的API_KEY"
-$env:OPENAI_BASE_URL="https://api.deepseek.com/v1"
-$env:OPENAI_MODEL="deepseek-chat"
-```
+- **有独立 API Key**（支持 OpenAI、DeepSeek、Kimi、硅基流动、本地 Ollama 等）：
+  ```powershell
+  $env:OPENAI_API_KEY="你的API_KEY"
+  # 使用 DeepSeek / 其他兼容接口时按需配置：
+  $env:OPENAI_BASE_URL="https://api.deepseek.com/v1"
+  $env:OPENAI_MODEL="deepseek-chat"
+  ```
+- **使用 Antigravity / Codex / Cursor 等订阅制套餐（没有单独 API Key）**，或者电脑里残留旧 Key 遇到 `401` 报错？直接加 **`--offline`** 参数即可零成本本地运行！
 
-*（暂时不配 API Key 也没关系，会自动切换为本地离线智能模式！）*
+### 3. 按需使用（Commit 与 PR 完全独立，互不干扰）
 
-### 3. 一键使用
-
+**只做 Commit 提交**（不影响、不涉及 PR）：
 ```powershell
 git add .
-git-ai-commit --lang zh          # 生成中文规范提交信息
-git-ai-commit --lang en          # 生成英文规范提交信息
-git-ai-commit --commit           # 生成并自动执行 git commit
-git-ai-commit --pr --lang zh     # 一键生成中文 PR 变更摘要
-git-ai-commit --offline          # 强制使用本地离线模式
+git-ai-commit --lang zh              # 预览中文规范提交信息
+git-ai-commit --lang en              # 预览英文规范提交信息
+git-ai-commit --offline --lang zh    # 离线模式（无需 API Key）
+git-ai-commit --offline --commit     # 生成并直接自动执行 git commit
+```
+
+**需要写 PR 总结时（可选）**：
+```powershell
+git-ai-commit --pr --lang zh         # 生成中文 Markdown PR 变更摘要
+git-ai-commit --pr --offline         # 离线生成 PR 变更摘要
 ```
 
 ## 欢迎贡献
