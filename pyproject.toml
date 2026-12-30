@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "git-ai-commit"
+version = "0.1.0"
+description = "Zero-dependency AI CLI that turns git diff into Conventional Commit messages and PR summaries."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "SkyWang-Master", email = "sky20040321@gmail.com" }
+]
+keywords = ["git", "ai", "commit", "cli", "conventional-commits", "developer-tools"]
+
+[project.scripts]
+git-ai-commit = "git_ai_commit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
