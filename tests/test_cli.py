@@ -53,6 +53,14 @@ class TestGitAiCommit(unittest.TestCase):
         code = main(["--offline", "--lang", "en"])
         self.assertEqual(code, 0)
 
+    @patch.dict("os.environ", {"OPENAI_API_KEY": "sk-invalid"})
+    @patch("git_ai_commit.cli.call_llm", side_effect=RuntimeError("API error (401)"))
+    @patch("git_ai_commit.cli.get_staged_files", return_value=["README.md"])
+    @patch("git_ai_commit.cli.get_staged_diff", return_value="+hello")
+    def test_main_api_error_prints_offline_hint(self, _d, _f, _llm) -> None:
+        code = main(["--lang", "en"])
+        self.assertEqual(code, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -32,28 +32,32 @@ cd git-ai-commit
 pip install -e .
 ```
 
-### 2. Configure your LLM API (Optional)
+### 2. Choose Your Mode (API or Subscription / Offline)
 
-```bash
-# OpenAI
-export OPENAI_API_KEY="sk-..."
+- **Have an API key** (OpenAI, DeepSeek, Kimi, Ollama, etc.):
+  ```bash
+  export OPENAI_API_KEY="sk-..."
+  # Optional for DeepSeek / Ollama / custom providers:
+  export OPENAI_BASE_URL="https://api.deepseek.com/v1"
+  export OPENAI_MODEL="deepseek-chat"
+  ```
+- **Using a subscription plan (e.g., Antigravity, Codex, Cursor) without a standalone API key** — or hitting a `401` error from an old environment variable? Simply pass **`--offline`** for instant, zero-cost local generation!
 
-# Or DeepSeek / Ollama / any OpenAI-compatible provider
-export OPENAI_BASE_URL="https://api.deepseek.com/v1"
-export OPENAI_MODEL="deepseek-chat"
-```
+### 3. Run (Pick Only What You Need)
 
-*(No API key? It automatically falls back to offline smart mode!)*
-
-### 3. Run
-
+**Commit-only workflow** (does not touch PRs):
 ```bash
 git add .
 git-ai-commit                  # Preview commit message (English)
 git-ai-commit --lang zh        # Preview commit message (Chinese)
-git-ai-commit --commit         # Generate and commit directly
-git-ai-commit --pr             # Generate a Markdown PR summary
-git-ai-commit --offline        # Force local offline mode
+git-ai-commit --offline        # Offline mode (no API key needed)
+git-ai-commit --commit         # Generate and run `git commit` directly
+```
+
+**Optional PR summary workflow** (only when you need a PR description):
+```bash
+git-ai-commit --pr             # Generate a Markdown PR summary (English)
+git-ai-commit --pr --lang zh   # Generate a Markdown PR summary (Chinese)
 ```
 
 ## Contributing
