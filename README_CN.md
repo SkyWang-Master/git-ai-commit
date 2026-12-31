@@ -18,8 +18,9 @@
 
 - **零第三方依赖**：纯 Python 标准库实现，Windows / macOS / Linux 秒装即用。
 - **兼容所有 OpenAI 格式模型**：支持 OpenAI、DeepSeek、Kimi、通义千问、硅基流动及本地 Ollama。
-- **支持离线模式**：不配 API Key 也能通过 `--offline` 本地智能生成规范提交信息。
-- **支持 Commit 与 PR 双模式**：既能生成 `feat:` / `fix:` / `docs:` 规范提交，也能用 `--pr` 一键生成 PR 变更摘要。
+- **升级版智能离线模式**：自动识别 `docs` / `ci` / `test` / `chore` / `fix` / `refactor` / `feat`，并统计增删行数（`+X / -Y`）。
+- **交互式确认（`-i`）**：预览提交信息后按 `y` 提交、`e` 现场微调、`n` 取消。
+- **Commit 与 PR 完全独立**：可只用于本地提交；需要时再加 `--pr`（及可选 `--create-pr` 配合 `gh` CLI 一键发 PR）。
 - **中英双语切换**：`--lang zh` / `--lang en` 随时切换输出语言。
 
 ## 3 步快速上手
@@ -49,15 +50,15 @@ pip install -e .
 ```powershell
 git add .
 git-ai-commit --lang zh              # 预览中文规范提交信息
-git-ai-commit --lang en              # 预览英文规范提交信息
-git-ai-commit --offline --lang zh    # 离线模式（无需 API Key）
+git-ai-commit --offline --lang zh -i # 交互模式：[y] 提交 / [e] 修改 / [n] 取消
 git-ai-commit --offline --commit     # 生成并直接自动执行 git commit
 ```
 
 **需要写 PR 总结时（可选）**：
 ```powershell
-git-ai-commit --pr --lang zh         # 生成中文 Markdown PR 变更摘要
-git-ai-commit --pr --offline         # 离线生成 PR 变更摘要
+git-ai-commit --pr --lang zh             # 生成带 +X/-Y 行数统计的中文 PR 摘要
+git-ai-commit --pr --offline --lang zh   # 离线生成中文 PR 摘要
+git-ai-commit --pr --create-pr           # 可选：配合 GitHub CLI (`gh`) 直接创建 PR
 ```
 
 ## 欢迎贡献

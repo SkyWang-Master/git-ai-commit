@@ -18,8 +18,9 @@
 
 - **Zero external dependencies**: Powered purely by the Python standard library — installs in 2 seconds anywhere.
 - **Any OpenAI-compatible model**: Works with OpenAI, DeepSeek, Kimi, Qwen, SiliconFlow, and local Ollama.
-- **Offline smart fallback**: Works even without an API key using `--offline`.
-- **Commit & PR modes**: Generate clean Conventional Commits (`feat:`, `fix:`, `docs:`) or full Markdown PR summaries (`--pr`).
+- **Smart offline mode**: Auto-detects `docs`, `ci`, `test`, `chore`, `fix`, `refactor`, `feat` + diff line stats (`+X / -Y`) with `--offline`.
+- **Interactive confirmation (`-i`)**: Preview the generated commit, then `[y]` commit, `[e]` edit, or `[n]` cancel.
+- **Independent Commit & PR workflows**: Use it strictly for commits, or add `--pr` (and optionally `--create-pr` via `gh` CLI) when you need a PR summary.
 - **Bilingual output**: Switch between English (`--lang en`) and Chinese (`--lang zh`).
 
 ## Quick Start
@@ -50,14 +51,15 @@ pip install -e .
 git add .
 git-ai-commit                  # Preview commit message (English)
 git-ai-commit --lang zh        # Preview commit message (Chinese)
-git-ai-commit --offline        # Offline mode (no API key needed)
+git-ai-commit --offline -i     # Interactive mode: [y] commit / [e] edit / [n] cancel
 git-ai-commit --commit         # Generate and run `git commit` directly
 ```
 
 **Optional PR summary workflow** (only when you need a PR description):
 ```bash
-git-ai-commit --pr             # Generate a Markdown PR summary (English)
-git-ai-commit --pr --lang zh   # Generate a Markdown PR summary (Chinese)
+git-ai-commit --pr                   # Generate a Markdown PR summary with +X/-Y stats
+git-ai-commit --pr --lang zh         # Generate a Chinese PR summary
+git-ai-commit --pr --create-pr       # Optionally open a PR directly via GitHub CLI (`gh`)
 ```
 
 ## Contributing
